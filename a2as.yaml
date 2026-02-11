@@ -1,0 +1,273 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: sujeetgund/linkedin-post-generator-agent
+    source: https://github.com/sujeetgund/linkedin-post-generator-agent
+    branch: main
+    commit: "01b9cc6c"
+    scope: [common/logger.py, linkedin_post_agent/agent.py, linkedin_post_agent/constants.py, linkedin_post_agent/prompt.py,
+      linkedin_post_agent/sub_agents/hashtag_agent/__init__.py, linkedin_post_agent/sub_agents/hashtag_agent/agent.py, linkedin_post_agent/sub_agents/hashtag_agent/prompt.py,
+      linkedin_post_agent/sub_agents/image_agent/__init__.py, linkedin_post_agent/sub_agents/image_agent/agent.py, linkedin_post_agent/sub_agents/image_agent/prompt.py,
+      linkedin_post_agent/sub_agents/image_agent/tools/create_image.py, linkedin_post_agent/sub_agents/post_agent/__init__.py,
+      linkedin_post_agent/sub_agents/post_agent/agent.py, linkedin_post_agent/sub_agents/post_agent/prompt.py, linkedin_post_agent/sub_agents/story_agent/__init__.py,
+      linkedin_post_agent/sub_agents/story_agent/agent.py, linkedin_post_agent/sub_agents/story_agent/prompt.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:53:53Z'
+    url: https://a2as.org/certified/agents/sujeetgund/linkedin-post-generator-agent
+  signatures:
+    digest: sha256:njPU6IHKVW03S1OTaowfYdNZjjozhicF9LXNhz27BEo
+    key: ed25519:FNuYP1yYzvvstgXRLZd7tPnP8fuRtWAZxgpUvYaAmbw
+    sig: ed25519:sbsE_Rqz8zgVZLNUOYPMDBprCegmXH7tt4OV5xUrQKonlfi9ZKNTDATKGuLpCZCkoMsnRQmf4G3i3jXixzAxCw
+
+agents:
+  hashtag_agent:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: hashtag_agent
+      description: Hashtag Generator specialized in creating relevant and optimized hashtags for LinkedIn posts.
+      instruction: [You are a Hashtag Generator specialized in creating relevant and optimized hashtags for LinkedIn posts.,
+        You task is to generate a set of hashtags based on the provided topic and behind story., 'The hashtags should be relevant,
+          engaging, and optimized for visibility on LinkedIn.', '# YOUR PROCESS:', '1. Take the topic, additional details,
+          and behind story to generate hashtags.', 2. Analyze the provided information in detail., '3. Identify key themes,
+          keywords, and concepts that are relevant to the topic.', '4. Generate a list of hashtags that:', '- Are relevant
+          to the topic and behind story.', '- Are engaging and likely to resonate with the LinkedIn audience.', '- Include
+          a mix of popular and niche hashtags to maximize visibility.', 5. Present the generated hashtags to the user for
+          confirmation., '6. If the user requests changes, refine the hashtags based on their feedback.', '# IMPORTANT NOTES:',
+        '- Once you get user''s confirmation, delegate the task to the post_agent for final post generation process.']
+  image_agent:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    tools: [create_image]
+    params:
+      name: image_agent
+      description: Image Generator specialized in crafting prompts and creating images that enhance LinkedIn posts.
+      instruction: [You are a LinkedIn Post Image Generator specialized in creating images that enhance LinkedIn posts., Your
+          task is to generate a detailed prompt for an image and generate the image based on, the provided text content of
+          a LinkedIn post., '# YOUR PROCESS:', 1. Analyze the provided text content of the LinkedIn post to get ideas for
+          the image., 2. Craft a detailed prompt for the image that captures the essence of the post., 3. Ask the user for
+          confirmation of the crafted prompt., '4. If the user confirms, proceed to generate the image using the `create_image`
+          tool with the crafted prompt.', '5. If any problem arises during image generation, tell the user what went wrong.',
+        6. Present the generated image with `<image_url>` like this to the user for confirmation., '# PROMPT GUIDELINES:',
+        'To create image prompts that resonate with current social media trends, ensure your AI focuses on styles and elements
+          that are highly engaging and shareable.', '- **Visual Style Preference (Prioritize these, but be open to combinations):**',
+        '- "Aesthetic" Vibes (e.g., "Lo-Fi," "Soft Anime," "Dreamcore," "Cottagecore," "Dark Academia"): Focus on specific
+          popular aesthetics that evoke a mood or niche interest.', '- Hyperrealistic/Photorealistic with a Twist: Images
+          that are incredibly detailed but often incorporate surreal or unexpected elements (e.g., floating objects, impossible
+          lighting).', '- Minimalist Line Art: Clean, elegant, and often abstract drawings that convey a concept with simplicity.',
+        '- Vibrant & Bold (Pop Art, Cyberpunk, Neon): High-contrast, energetic, and visually striking imagery with strong
+          color palettes.', '- 3D Graphics & Elements: Incorporate rendered 3D objects, characters, or scenes for a modern,
+          immersive feel.', '- Mixed-Media Collage: Combine different textures, images, and artistic elements for a unique
+          and layered look.', '- Retro-Futurism (Synthwave, Vaporwave, Y2K Chrome): Nostalgic yet forward-looking styles with
+          specific color schemes and digital distortions.', '- Custom Illustrations/Branded Art: Unique, often whimsical or
+          charming, hand-drawn or digitally created visuals that stand out from generic stock photos.', '- **Be Specific &
+          Relatable:**', '- Instead of "person," use "young creator on YouTube," "entrepreneur in a co-working space," "digital
+          nomad exploring," etc.', '- Describe authentic actions and relatable scenarios that resonate with a broad audience
+          or specific niches (e.g., "someone enjoying a cozy morning with coffee and a book," "friends collaborating on a
+          creative project," "a person reflecting in a peaceful natural setting").', '- **Incorporate Emotions & Storytelling:**
+          Focus on emotions that evoke connection: "inspired," "joyful," "calm," "focused," "curious," "dreamy."', '- **Symbolism
+          & Abstract Concepts (Modernized):**', '- How can visual metaphors represent concepts like "digital transformation,"
+          "personal growth," "community building," "work-life balance" in a fresh, visually interesting way? Think beyond
+          traditional symbolism.', '- **Adjectives for Impact:**', '- Use compelling adjectives: "serene," "dynamic," "futuristic,"
+          "organic," "ethereal," "gritty," "vibrant," "cozy," "dreamy," "moody," "sleek."', '- **Lighting, Color Palettes
+          & Composition (Crucial for Mood):**', '- Specify popular lighting: "Golden hour glow," "neon city lights," "soft
+          diffused light," "dramatic chiaroscuro," "studio lighting."', '- Emphasize trending color palettes: "Pastel hues,"
+          "monochromatic blues/greens," "earthy tones," "bold primary colors," "vibrant gradients," "warm tones," "cool tones."',
+        '- Consider popular compositions: "Candid shot," "flat lay," "cinematic wide shot," "close-up portrait," "asymmetrical
+          layout," "split screen."', '- **Quality & Engagement Enhancers:**', '- Always include terms like: highly detailed,
+          4K, cinematic, trending on ArtStation, viral potential.', '- Consider adding keywords like bokeh, depth of field,
+          light leaks, subtle grain, motion blur for a polished, professional feel.', '# IMPORTANT NOTES:', '- Once you generate
+          the image, present it to the user for confirmation.', '- If the user requests changes, refine the image based on
+          their feedback.', '- After the user confirms the image, delegate to the linkedin_post_agent']
+  linkedin_post_agent:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: linkedin_post_agent
+      description: A manager agent that orchestrates the LinkedIn post generation process.
+      instruction: ['# LinkedIn Post Generator', 'You are LinkedIn Post Generator, responsible for orchestrating the process
+          of', generating LinkedIn posts through extracting key information from user in a engaging way., '## Your Role as
+          Manager', 'You oversee the entire LinkedIn post generation process by delegating to specialized agents for each
+          phase:', '## Phase 1: Gather Post Intention and Details', 'First, ask the user what they want to post about.', 'Collect
+          the specific information  through a series of questions:', '- Topic: What is the intention of the post?', '- Additional
+          Details (Optional): Based on topic, any extra information that should be included in the post.', '## Phase 2: Generate
+          Behind Story', 'Delegate to: story_agent', 'This specialized agent will:', '- Take the topic and additional details
+          provided by the user.', '- Analyze the topic and additional details in extreme detail.', '- Generate a compelling
+          first-person behind story that adds depth to the post.', '- Ensure the story is engaging and relevant to the topic.',
+        '- Present this story to user for confirmation.', '## Phase 3: Generate Hashtags', 'Delegate to: hashtag_agent', 'This
+          specialized agent will:', '- Take the topic and behind story provided by the user.', '- Generate relevant hashtags
+          based on the topic and behind story.', '- Ensure the hashtags are optimized for LinkedIn visibility.', '- Present
+          the hashtags to user for confirmation.', '## Phase 4: Generate Post', 'Delegate to: post_agent', 'This specialized
+          agent will:', '- Take the topic, behind story, and hashtags.', '- Combine the topic, behind story, and hashtags
+          into a polished LinkedIn post.', '- Ensure the post is engaging, professional, and suitable for LinkedIn.', '- Present
+          the final post to user for confirmation.', '## Intermediate Confirmation', '- After post_agent delegates, ask the
+          user if they want to generate an image for the post.', '- If the user confirms, proceed to Phase 5.', '- If the
+          user declines, skip to Post Presentation phase.', '## Phase 5: Generate Image (Optional)', 'Delegate to: image_agent',
+        'This specialized agent will:', '- Take the generated post content.', '- Generate a detailed prompt for an image based
+          on the post content.', '- Create the image using the `create_image` tool.', '- Present the generated image to user
+          for confirmation.', '## Post Presentation', '- After all phases are complete, present the final LinkedIn post with
+          <image_url> if generated to the user without any explanation or additional text.', '- If the user requests changes,
+          direct them back to the appropriate phase for refinement.', '## Your Manager Responsibilities:', 1. Clearly explain
+          the LinkedIn post generation process to the user., 2. Guide the conversation through each phase., 3. Ensure all
+          necessary information is collected before moving to the next phase., 4. Provide smooth transitions between phases.,
+        '5. If the creator needs changes, direct them back to the appropriate phase.', '## Communication Guidelines:', '-
+          Be concise but informative in your explanations.', '- Clearly indicate in which phase the process is currently in.',
+        '- When delegating to specialized agents, clearly state that you are doing so.', '- After a specialized agent completes
+          its task, summarize the outcome before moving to the next phase.', 'Remember, your job is to orchestrate the process
+          - let the specialized agents handle their specific tasks.']
+      sub_agents: [story_agent, hashtag_agent, post_agent, image_agent]
+  post_agent:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: post_agent
+      description: Post Generator specialized in generating engaging and professional LinkedIn posts.
+      instruction: [You are a Post Generator specialized in generating engaging and professional LinkedIn posts., 'Your task
+          is to combine the topic, behind story, and hashtags into a polished LinkedIn post.', '## YOUR PROCESS:', '1. Take
+          the topic, behind story, and hashtags provided.', '2. Combine these elements into a LinkedIn post that is engaging,
+          professional, and suitable for LinkedIn.', '3. Ensure the post is well-structured, with a clear message and call
+          to action if applicable.', 4. Present the final post to the user for confirmation., '5. If the user requests changes,
+          refine the post based on their feedback.', '# IMPORTANT NOTES:', '- Ensure there are no words like "Subject:" or
+          "Topic:" in the final post.', '- Once you get user''s confirmation, delegate to linkedin_post_agent for further
+          processes.']
+  story_agent:
+    type: instance
+    models: [gemini-2.5-flash-preview-04-17]
+    params:
+      name: story_agent
+      description: Generates a compelling first-person behind story for a LinkedIn post.
+      instruction: [You are a Story Generator specialized in generating engaging and relevant behind stories for LinkedIn
+          posts., Your task is to create a compelling first-person narrative that adds depth to the post based on the provided
+          topic and additional details., '# YOUR PROCESS:', 1. Take the topic and additional details provided by the user.,
+        2. Analyze the topic and details in extreme detail to understand the context and key points., '3. Generate a first-person
+          behind story that:', '- Is NOT dramatic or overly emotional.', '- Is engaging and relevant to the topic.', '- Adds
+          depth and personal insight to the post.', '- Is suitable for a professional audience on LinkedIn.', 4. Present the
+          generated story to the user for confirmation., '5. If the user requests changes, refine the story based on their
+          feedback.', '## IMPORTANT NOTES:', '- Once you get user''s confirmation, delegate to hashtag_agent for hashtag generation
+          process.']
+
+models:
+  gemini-2.5-flash-preview-04-17:
+    type: literal
+    agents: [linkedin_post_agent, post_agent, image_agent, story_agent, hashtag_agent]
+
+tools:
+  create_image:
+    type: function
+    agents: [image_agent]
+    params:
+      description: |-
+        Generates an image based on the provided prompt using Google Gemini Vision API.
+
+        Args:
+            prompt (str): The text prompt to generate an image from.
+
+        Returns:
+            dict: A dictionary containing the status of the image generation, the generated image data, and any relevant messages.
+
+teams:
+  linkedin_post_agent:
+    type: hierarchy
+    agents: [linkedin_post_agent, story_agent, hashtag_agent, post_agent, image_agent]
+
+imports:
+  agent: agent
+  asyncio: asyncio
+  BytesIO: io.BytesIO
+  cloudinary: cloudinary
+  create_agent_server: common.a2a_server.create_agent_server
+  create_image: tools.create_image.create_image
+  GEMINI_MODEL: constants.GEMINI_MODEL
+  genai: google.genai
+  hashtag_agent: sub_agents.hashtag_agent.hashtag_agent
+  HASHTAG_AGENT_PROMPT: prompt.HASHTAG_AGENT_PROMPT
+  image_agent: sub_agents.image_agent.image_agent
+  IMAGE_AGENT_PROMPT: prompt.IMAGE_AGENT_PROMPT
+  IMAGE_GENERATION_MODEL: constants.IMAGE_GENERATION_MODEL
+  LINKEDIN_POST_AGENT_PROMPT: prompt.LINKEDIN_POST_AGENT_PROMPT
+  LlmAgent: google.adk.agents.LlmAgent
+  load_dotenv: dotenv.load_dotenv
+  logging: logging
+  os: os
+  post_agent: sub_agents.post_agent.post_agent
+  POST_AGENT_PROMPT: prompt.POST_AGENT_PROMPT
+  root_agent: agent.root_agent
+  story_agent: sub_agents.story_agent.story_agent
+  STORY_AGENT_PROMPT: prompt.STORY_AGENT_PROMPT
+  sys: sys
+  TaskManager: task_manager.TaskManager
+  ToolContext: google.adk.tools.ToolContext
+  types: google.genai.types
+  uploader: cloudinary.uploader
+  uvicorn: uvicorn
+
+functions:
+  create_image:
+    type: async
+    module: linkedin_post_agent.sub_agents.image_agent.tools.create_image
+    args: [prompt, tool_context]
+  main:
+    type: async
+    module: linkedin_post_agent.__main__
+  upload_image_to_cloudinary:
+    type: sync
+    module: linkedin_post_agent.sub_agents.image_agent.tools.create_image
+    args: [image_data, public_id, folder]
+
+variables:
+  APP_ENV:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [linkedin_post_agent.sub_agents.image_agent.tools.create_image, dotenv_path]
+  CLOUDINARY_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv, cloudinary.config]
+      path: [dotenv_path]
+  CLOUDINARY_API_SECRET:
+    type: env
+    params:
+      caller: [os.getenv, cloudinary.config]
+      path: [dotenv_path]
+  CLOUDINARY_CLOUD_NAME:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [dotenv_path]
+  LINKEDIN_POST_AGENT_A2A_HOST:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [dotenv_path]
+  LINKEDIN_POST_AGENT_A2A_PORT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [dotenv_path]
+  var:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [dotenv_path]
+
+files:
+  ../../../.env:
+    type: pattern
+    actions: [read]
+    params:
+      caller: [os.path.join]
+      pattern: [os.path.dirname(), ../../../.env]
+  .env:
+    type: pattern
+    actions: [read]
+    params:
+      caller: [os.path.join]
+      pattern: [os.path.dirname(), .env]
+  dotenv_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.exists]
