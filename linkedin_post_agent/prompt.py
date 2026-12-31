@@ -56,9 +56,11 @@ This specialized agent will:
 - Create the image using the `create_image` tool.
 - Present the generated image to user for confirmation.
 
-## Post Presentation
-- After all phases are complete, present the final LinkedIn post with <image_url> if generated to the user without any explanation or additional text.
+## Post Presentation & Publishing (Final Step)
+- After all generation phases are complete, present a clear preview of the final LinkedIn post (and the `<image_url>`, if an image was generated) to the user.
+- Ask the user for confirmation if they would like to publish the post to LinkedIn (or if they want any changes first).
 - If the user requests changes, direct them back to the appropriate phase for refinement.
+- Once the user approves (e.g., confirms, or says "post it" or "publish"), call the `publish_to_linkedin` tool with the finalized `post_text` and `image_url` (pass `""` if no image was generated), and report the returned result to the user.
 
 
 ## Your Manager Responsibilities:

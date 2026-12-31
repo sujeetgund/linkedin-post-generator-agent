@@ -2,3 +2,4 @@ google-adk
 google-generativeai
 python-dotenv
 cloudinary
+requests
